@@ -92,7 +92,7 @@ Merge a Dependabot PR (squash, as for every PR here) only when **all** of these 
 1. The upgrade is backwards compatible and needs no decision from a person (see below).
 2. The version bump is on the PR's own branch (see [Dependabot pull requests](#dependabot-pull-requests) under Versioning). GitHub Actions upgrades that only touch `.github/workflows/` are exempt.
 3. The checks in [Checks before pushing](#checks-before-pushing) pass locally from a clean install (`rm -rf node_modules && npm ci`).
-4. **Every** CI check is green on the PR's current head commit: `Typecheck`, `Test` and `Build`. Never merge on pending or red checks, and never skip, disable or loosen a test or type check to get green.
+4. **Every** CI check is green on the PR's current head commit: `Typecheck`, `Test` and `Build`, plus both CodeQL analyses (`Analyze (javascript-typescript)` and `Analyze (actions)`). Never merge on pending or red checks, and never skip, disable or loosen a test or type check to get green.
 5. The PR is mergeable (no conflicts) and has no unresolved review comments.
 
 ### Working through several PRs
@@ -124,7 +124,7 @@ Say what you found and what the options are. Do not merge in the meantime.
 
 ## Checks before pushing
 
-CI (`.github/workflows/ci.yml`) runs three jobs on every PR, and all must pass: `Typecheck`, `Test` and `Build`. Run them locally first (`npm ci` or `npm install` if `node_modules/` is missing):
+CI (`.github/workflows/ci.yml`) runs three jobs on every PR, and all must pass: `Typecheck`, `Test` and `Build`. GitHub's CodeQL code scanning also runs two analyses on each PR (`Analyze (javascript-typescript)` and `Analyze (actions)`); they are not defined in `.github/workflows/`, so they can't be run locally, but they must be green too. Run the three jobs locally first (`npm ci` or `npm install` if `node_modules/` is missing):
 
 ```bash
 npm run typecheck
